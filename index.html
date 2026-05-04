@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Luyện Ngữ Âm AI - DNU</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 50px auto; text-align: center; }
+        textarea { width: 100%; height: 100px; margin-bottom: 10px; }
+        button { padding: 10px 20px; background-color: #007bff; color: white; border: none; cursor: pointer; }
+        #result { margin-top: 20px; padding: 15px; border: 1px solid #ddd; background: #f9f9f9; }
+    </style>
+</head>
+<body>
+    <h1>Trình Chấm Điểm Ngữ Âm AI</h1>
+    <p>Nhập câu tiếng Anh và phiên âm IPA của bạn vào đây:</p>
+    <textarea id="userInput" placeholder="Ví dụ: Hello -> /həˈləʊ/"></textarea><br>
+    <button onclick="checkPhonetics()">Kiểm tra với AI</button>
+    <div id="result">Kết quả sẽ hiển thị ở đây...</div>
+
+    <script>
+        async function checkPhonetics() {
+            const input = document.getElementById('userInput').value;
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerText = "Đang phân tích...";
+
+            try {
+                const response = await fetch('/api/index', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt: "Hãy đóng vai một chuyên gia ngữ âm. Kiểm tra lỗi phiên âm IPA sau và nhận xét ngắn gọn: " + input })
+                });
+                const data = await response.json();
+                resultDiv.innerText = data.text || data.error;
+            } catch (error) {
+                resultDiv.innerText = "Lỗi kết nối: " + error.message;
+            }
+        }
+    </script>
+</body>
+</html>
